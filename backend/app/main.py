@@ -187,6 +187,32 @@ def get_job(job_id: str):
     return job
 
 
+class RecipePatch(BaseModel):
+    title: str | None = None
+    steps: list[dict] | None = None
+
+
+@app.patch("/api/jobs/{job_id}/recipe")
+def update_recipe(job_id: str, body: RecipePatch):
+    """Allow the user to edit the recipe title or individual step fields."""
+    job = store.get_job(job_id)
+    if not job or not job.recipe:
+        raise HTTPException(404, "Recipe not found")
+    if body.title is not None and body.title.strip():
+        job.recipe.title = body.title.strip()
+    if body.steps:
+        by_num = {s.step_number: s for s in job.recipe.steps}
+        for patch in body.steps:
+            st = by_num.get(patch.get("step_number"))
+            if not st:
+                continue
+            for field in ("title", "interpreted_quantity", "visual_checkpoint", "dadi_tip"):
+                if field in patch and patch[field] is not None:
+                    setattr(st, field, str(patch[field]).strip())
+    store.save_job(job)
+    return job.recipe
+
+
 @app.post("/api/jobs/{job_id}/translate")
 def translate_job_recipe(job_id: str, req: TranslateRecipeRequest):
     """Translate any recipe (sample or processed recording) into the user's chosen language."""

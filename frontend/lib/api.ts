@@ -101,6 +101,28 @@ export async function analyzeTranscript(
   );
 }
 
+export async function updateRecipe(
+  jobId: string,
+  patch: {
+    title?: string;
+    steps?: Array<{
+      step_number: number;
+      title?: string;
+      interpreted_quantity?: string;
+      visual_checkpoint?: string;
+      dadi_tip?: string | null;
+    }>;
+  },
+): Promise<Recipe> {
+  return j<Recipe>(
+    await fetch(`${API}/api/jobs/${jobId}/recipe`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(patch),
+    }),
+  );
+}
+
 export async function translateRecipe(jobId: string, targetLang: string): Promise<Recipe> {
   return j<Recipe>(
     await fetch(`${API}/api/jobs/${jobId}/translate`, {
