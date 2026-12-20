@@ -425,7 +425,7 @@ export default function UploadFlow() {
 
           {/* TAB 2: RECORD LIVE VIDEO */}
           {tab === "video" && (
-            <div className={`${!recordedFile && (previewReady || recording) ? "fixed inset-0 z-50 flex flex-col justify-between gap-3 bg-black p-4" : "space-y-3 rounded-2xl border border-charcoal/10 bg-charcoal p-4"} text-cream sm:static sm:inset-auto sm:block sm:space-y-3 sm:rounded-2xl sm:border sm:border-charcoal/10 sm:bg-charcoal sm:p-4`}>
+            <div className={`${!recordedFile && (previewReady || recording) ? "fixed inset-0 z-[100] flex h-[100dvh] w-screen flex-col justify-between gap-3 bg-black p-4" : "space-y-3 rounded-2xl border border-charcoal/10 bg-charcoal p-4"} text-cream sm:static sm:inset-auto sm:block sm:h-auto sm:w-auto sm:space-y-3 sm:rounded-2xl sm:border sm:border-charcoal/10 sm:bg-charcoal sm:p-4`}>
               <div className={`relative overflow-hidden rounded-xl bg-black ${!recordedFile && (previewReady || recording) ? "flex-1 sm:aspect-video" : "aspect-video"}`}>
                 {!recordedFile ? (
                   <video ref={liveVideoRef} autoPlay playsInline muted className="h-full w-full object-cover" />
