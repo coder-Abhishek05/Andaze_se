@@ -184,11 +184,11 @@ export default function UploadFlow() {
       return navigator.mediaDevices.getUserMedia({ audio: true });
     }
     try {
-      return await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      return await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: true });
     } catch (firstErr) {
       // Fallback: if microphone is missing/busy, still allow camera-only video capture
       try {
-        const camOnly = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        const camOnly = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
         setNotice("No microphone detected — recording video only.");
         return camOnly;
       } catch {
@@ -425,10 +425,10 @@ export default function UploadFlow() {
 
           {/* TAB 2: RECORD LIVE VIDEO */}
           {tab === "video" && (
-            <div className="space-y-3 rounded-2xl border border-charcoal/10 bg-charcoal p-4 text-cream">
-              <div className="relative aspect-video overflow-hidden rounded-xl bg-black">
+            <div className={`${!recordedFile && (previewReady || recording) ? "fixed inset-0 z-50 flex flex-col justify-between gap-3 bg-black p-4" : "space-y-3 rounded-2xl border border-charcoal/10 bg-charcoal p-4"} text-cream sm:static sm:inset-auto sm:block sm:space-y-3 sm:rounded-2xl sm:border sm:border-charcoal/10 sm:bg-charcoal sm:p-4`}>
+              <div className={`relative overflow-hidden rounded-xl bg-black ${!recordedFile && (previewReady || recording) ? "flex-1 sm:aspect-video" : "aspect-video"}`}>
                 {!recordedFile ? (
-                  <video ref={liveVideoRef} autoPlay playsInline muted className="h-full w-full scale-x-[-1] object-cover" />
+                  <video ref={liveVideoRef} autoPlay playsInline muted className="h-full w-full object-cover" />
                 ) : (
                   previewUrl && <video src={previewUrl} controls playsInline className="h-full w-full object-contain" />
                 )}
