@@ -328,9 +328,11 @@ def run_real(job: Job) -> None:
             with tempfile.TemporaryDirectory() as td_asr:
                 ext_asr = Path(job.s3_key).suffix or ".mp4"
                 media_asr = Path(td_asr) / f"media{ext_asr}"
+                wav_asr = Path(td_asr) / "audio.wav"
                 aws.s3().download_file(config.S3_BUCKET, job.s3_key, str(media_asr))
+                frames.extract_audio_wav(media_asr, wav_asr)
                 words, detected_lang, prob = local_asr.transcribe_media(
-                    media_asr, job.language, output_english=True
+                    wav_asr, language=job.language, output_english=True
                 )
             trace.transcribe_job = "faster-whisper (fallback)"
             trace.transcribe_language = f"{detected_lang} ({round(prob * 100)}%) → en"
