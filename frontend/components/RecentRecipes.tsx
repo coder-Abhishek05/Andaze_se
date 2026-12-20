@@ -60,8 +60,14 @@ export default function RecentRecipes() {
             >
               <div className="relative h-32 w-full overflow-hidden bg-sand">
                 <img
-                  src={(j as JobSummary & { thumbnail_url?: string | null }).thumbnail_url || "/images/default-recipe.jpg"}
+                  src={
+                    (j as JobSummary & { thumbnail_url?: string | null }).thumbnail_url ||
+                    `https://loremflickr.com/600/400/${encodeURIComponent((j.title || "indian food").replace(/\([^)]*\)/g, "").trim())},food`
+                  }
                   alt={j.title || "Recipe"}
+                  onError={(e) => {
+                    e.currentTarget.src = "/images/default-recipe.jpg";
+                  }}
                   className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                 />
                 <span className="absolute bottom-2.5 left-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-sage shadow-sm">
