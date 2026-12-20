@@ -12,8 +12,6 @@ import {
   Globe,
   Loader2,
   Mic,
-  Pencil,
-  Save,
   Scale,
   Share2,
   ShoppingBasket,
@@ -21,7 +19,7 @@ import {
   VolumeX,
   X,
 } from "lucide-react";
-import { getRecipe, translateRecipe, updateRecipe } from "@/lib/api";
+import { getRecipe, translateRecipe } from "@/lib/api";
 import { scaleQuantity } from "@/lib/scale";
 import { speak, stopSpeaking } from "@/lib/tts";
 import type { Confidence, Recipe, Step } from "@/lib/types";
@@ -75,10 +73,6 @@ export default function RecipePlayer({ jobId }: { jobId: string }) {
   const [share, setShare] = useState(false);
   const [cook, setCook] = useState(false);
   const [cookIdx, setCookIdx] = useState(0);
-  const [editing, setEditing] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [draftTitle, setDraftTitle] = useState(recipe.title);
-  const [draftSteps, setDraftSteps] = useState(recipe.steps);
   const [handsFree, setHandsFree] = useState(true);
 
   const mediaRef = useRef<HTMLMediaElement | null>(null);
@@ -277,45 +271,6 @@ export default function RecipePlayer({ jobId }: { jobId: string }) {
           <button className="btn btn-ghost" onClick={() => setShare(true)}>
             <Share2 size={16} /> Share card
           </button>
-          <button
-            className="btn btn-ghost"
-            onClick={() => {
-              if (!editing) {
-                setDraftTitle(recipe.title);
-                setDraftSteps(recipe.steps);
-              }
-              setEditing((v) => !v);
-            }}
-          >
-            <Pencil size={15} /> {editing ? "Cancel edit" : "Edit recipe"}
-          </button>
-          {editing && (
-            <button
-              className="btn btn-primary"
-              disabled={saving}
-              onClick={async () => {
-                setSaving(true);
-                try {
-                  const updated = await updateRecipe(jobId, {
-                    title: draftTitle,
-                    steps: draftSteps.map((s) => ({
-                      step_number: s.step_number,
-                      title: s.title,
-                      interpreted_quantity: s.interpreted_quantity,
-                      visual_checkpoint: s.visual_checkpoint,
-                      dadi_tip: s.dadi_tip ?? "",
-                    })),
-                  });
-                  onTranslated(updated);
-                  setEditing(false);
-                } finally {
-                  setSaving(false);
-                }
-              }}
-            >
-              <Save size={15} /> {saving ? "Saving…" : "Save changes"}
-            </button>
-          )}
         </div>
       </div>
 
@@ -323,75 +278,6 @@ export default function RecipePlayer({ jobId }: { jobId: string }) {
         <p className="no-print mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
           {translateErr}
         </p>
-      )}
-
-      {editing && (
-        <div className="no-print mb-6 space-y-4 rounded-2xl border border-terracotta/30 bg-white p-5 shadow-sm">
-          <div>
-            <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-charcoal-soft">
-              Recipe Title
-            </label>
-            <input
-              type="text"
-              value={draftTitle}
-              onChange={(e) => setDraftTitle(e.target.value)}
-              className="w-full rounded-xl border border-charcoal/15 bg-cream/50 px-3.5 py-2 font-serif text-lg font-bold text-charcoal outline-none focus:border-terracotta"
-            />
-          </div>
-          <div className="space-y-3">
-            {draftSteps.map((st, idx) => (
-              <div key={st.step_number} className="space-y-2 rounded-xl border border-charcoal/10 bg-cream/40 p-3.5">
-                <p className="text-xs font-bold uppercase tracking-wider text-terracotta-dark">
-                  Step {st.step_number}
-                </p>
-                <input
-                  type="text"
-                  value={st.title}
-                  onChange={(e) =>
-                    setDraftSteps((prev) =>
-                      prev.map((x, i) => (i === idx ? { ...x, title: e.target.value } : x)),
-                    )
-                  }
-                  placeholder="Step title"
-                  className="w-full rounded-lg border border-charcoal/15 bg-white px-3 py-1.5 text-sm font-semibold text-charcoal outline-none focus:border-terracotta"
-                />
-                <input
-                  type="text"
-                  value={st.interpreted_quantity}
-                  onChange={(e) =>
-                    setDraftSteps((prev) =>
-                      prev.map((x, i) => (i === idx ? { ...x, interpreted_quantity: e.target.value } : x)),
-                    )
-                  }
-                  placeholder="Quantity / duration"
-                  className="w-full rounded-lg border border-charcoal/15 bg-white px-3 py-1.5 text-sm text-charcoal outline-none focus:border-terracotta"
-                />
-                <textarea
-                  rows={2}
-                  value={st.visual_checkpoint}
-                  onChange={(e) =>
-                    setDraftSteps((prev) =>
-                      prev.map((x, i) => (i === idx ? { ...x, visual_checkpoint: e.target.value } : x)),
-                    )
-                  }
-                  placeholder="Visual checkpoint (what to look for)"
-                  className="w-full rounded-lg border border-charcoal/15 bg-white px-3 py-1.5 text-sm text-charcoal outline-none focus:border-terracotta"
-                />
-                <input
-                  type="text"
-                  value={st.dadi_tip ?? ""}
-                  onChange={(e) =>
-                    setDraftSteps((prev) =>
-                      prev.map((x, i) => (i === idx ? { ...x, dadi_tip: e.target.value } : x)),
-                    )
-                  }
-                  placeholder="Cooking tip (optional)"
-                  className="w-full rounded-lg border border-charcoal/15 bg-white px-3 py-1.5 text-sm text-charcoal outline-none focus:border-terracotta"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
       )}
 
       <RecipeHeader
