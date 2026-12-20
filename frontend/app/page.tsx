@@ -14,7 +14,7 @@ export default function Home() {
     <main className="mx-auto max-w-7xl space-y-12 px-4 py-8 sm:px-6 lg:py-12">
       {/* HERO SECTION */}
       <section
-        className="relative overflow-hidden rounded-3xl border border-charcoal/10 bg-cover bg-center p-6 shadow-sm sm:p-10 lg:p-12"
+        className="relative rounded-3xl border border-charcoal/10 bg-cover bg-center p-6 shadow-sm sm:p-10 lg:p-12"
         style={{ backgroundImage: "url('/images/hero-biryani.jpg')" }}
       >
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-cream/95 via-cream/80 to-cream/25" />
