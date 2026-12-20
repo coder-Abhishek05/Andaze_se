@@ -1,0 +1,236 @@
+{
+  "job_id": "sample-halwa",
+  "title": "Dadi's Winter Gajar ka Halwa",
+  "video_url": "/sample/gajar-halwa.mp4",
+  "media_type": "video",
+  "detected_language": "hi",
+  "duration_sec": 180.0,
+  "servings": "4 bowls",
+  "ingredients": [
+    {
+      "item": "Red desi carrots (gajar)",
+      "quantity": "500 g",
+      "note": "grated — about 6–7 medium"
+    },
+    {
+      "item": "Desi ghee",
+      "quantity": "3 tbsp",
+      "note": "2 tbsp to roast + 1 tbsp to finish"
+    },
+    {
+      "item": "Full-fat milk",
+      "quantity": "750 ml",
+      "note": "enough to just submerge the carrots"
+    },
+    {
+      "item": "Sugar",
+      "quantity": "5–6 tbsp",
+      "note": "'swaad anusaar' — taste after 2 minutes"
+    },
+    {
+      "item": "Mawa / khoya",
+      "quantity": "3 tbsp",
+      "note": "crumbled"
+    },
+    {
+      "item": "Cashews & almonds",
+      "quantity": "10–12, chopped",
+      "note": ""
+    },
+    {
+      "item": "Green cardamom (elaichi)",
+      "quantity": "3–4 pods",
+      "note": "crushed"
+    }
+  ],
+  "steps": [
+    {
+      "step_number": 1,
+      "cue_index": null,
+      "title": "Grate the carrots & set up the kadhai",
+      "timestamp_sec": 12.0,
+      "timestamp_label": "00:12",
+      "original_quote": "Pehle gaajar ko achhe se kaddukas kar lo, lagbhag aadha kilo, aur bhaari kadhai chadha do.",
+      "vague_cue_detected": "lagbhag aadha kilo",
+      "interpreted_quantity": "~500 g grated carrots (about 6–7 medium red carrots) — use a wide, heavy-bottomed kadhai",
+      "visual_checkpoint": "Grated carrots should look fine and juicy, pressed lightly they release a little orange water.",
+      "frame_url": "/sample/frame-1-b.jpg",
+      "frame_urls": [
+        "/sample/frame-1-a.jpg",
+        "/sample/frame-1-b.jpg",
+        "/sample/frame-1-c.jpg"
+      ],
+      "dadi_tip": "Lal desi gajar lena, wahi sabse meethi hoti hai.",
+      "confidence": "high"
+    },
+    {
+      "step_number": 2,
+      "cue_index": null,
+      "title": "Melt ghee & bloom the carrots",
+      "timestamp_sec": 38.0,
+      "timestamp_label": "00:38",
+      "original_quote": "Ab ismein thoda sa desi ghee daalo aur gajar ko halka bhoono jab tak rang badal na jaaye.",
+      "vague_cue_detected": "thoda sa desi ghee",
+      "interpreted_quantity": "~2 tbsp desi ghee (for 500 g grated carrots)",
+      "visual_checkpoint": "Carrots glisten evenly with a light orange sheen — no ghee pooling at the bottom of the kadhai.",
+      "frame_url": "/sample/frame-2-b.jpg",
+      "frame_urls": [
+        "/sample/frame-2-a.jpg",
+        "/sample/frame-2-b.jpg",
+        "/sample/frame-2-c.jpg"
+      ],
+      "dadi_tip": "Medium flame only, warna kinare brown ho jaate hain aur gajar narm nahi hoti.",
+      "confidence": "high"
+    },
+    {
+      "step_number": 3,
+      "cue_index": null,
+      "title": "Roast till fragrant",
+      "timestamp_sec": 62.0,
+      "timestamp_label": "01:02",
+      "original_quote": "Jab tak rang badal jaaye aur khushboo aaye, bhoonte raho. Chamcha chalate rehna.",
+      "vague_cue_detected": "jab tak rang badal jaaye aur khushboo aaye",
+      "interpreted_quantity": "~8–10 minutes on medium flame, stirring every 30 seconds",
+      "visual_checkpoint": "Colour deepens from bright orange to a rich brick-orange; the raw 'kachchi' smell turns sweet and nutty.",
+      "frame_url": "/sample/frame-3-b.jpg",
+      "frame_urls": [
+        "/sample/frame-3-a.jpg",
+        "/sample/frame-3-b.jpg",
+        "/sample/frame-3-c.jpg"
+      ],
+      "dadi_tip": "Khushboo pehchaan lo — jab kachchi gajar ki mehek chali jaaye, samjho ho gaya.",
+      "confidence": "visual_estimate"
+    },
+    {
+      "step_number": 4,
+      "cue_index": null,
+      "title": "Add milk until carrots just submerge",
+      "timestamp_sec": 95.0,
+      "timestamp_label": "01:35",
+      "original_quote": "Ab itna doodh daalna ki gaajar doob jaaye, bas.",
+      "vague_cue_detected": "itna doodh ki gaajar doob jaaye",
+      "interpreted_quantity": "~750 ml full-fat milk (the milk level should sit about 1 cm above the carrots)",
+      "visual_checkpoint": "A thin white layer of milk visible on top; carrots just disappear beneath the surface, not swimming.",
+      "frame_url": "/sample/frame-4-b.jpg",
+      "frame_urls": [
+        "/sample/frame-4-a.jpg",
+        "/sample/frame-4-b.jpg",
+        "/sample/frame-4-c.jpg"
+      ],
+      "dadi_tip": "Zyada doodh mat daalna, nahi toh pakane mein der lagegi.",
+      "confidence": "visual_estimate"
+    },
+    {
+      "step_number": 5,
+      "cue_index": null,
+      "title": "Simmer until milk is absorbed",
+      "timestamp_sec": 122.0,
+      "timestamp_label": "02:02",
+      "original_quote": "Dheemi aanch par pakne do, jab tak doodh sookh na jaaye aur kadhai ke kinare chhodne na lage.",
+      "vague_cue_detected": "jab tak doodh sookh na jaaye",
+      "interpreted_quantity": "~35–40 minutes on low-medium flame, stir every 2–3 minutes",
+      "visual_checkpoint": "No visible liquid; halwa pulls away from the sides of the kadhai and leaves a clear trail when you drag the spoon.",
+      "frame_url": "/sample/frame-5-b.jpg",
+      "frame_urls": [
+        "/sample/frame-5-a.jpg",
+        "/sample/frame-5-b.jpg",
+        "/sample/frame-5-c.jpg"
+      ],
+      "dadi_tip": "Kinare se chhodne lage tabhi aage badho — jaldi mat karna.",
+      "confidence": "visual_estimate"
+    },
+    {
+      "step_number": 6,
+      "cue_index": null,
+      "title": "Sweeten & enrich with mawa",
+      "timestamp_sec": 148.0,
+      "timestamp_label": "02:28",
+      "original_quote": "Ab swaad anusaar chini daalo, aur thoda sa mawa mila do.",
+      "vague_cue_detected": "swaad anusaar chini",
+      "interpreted_quantity": "~5–6 tbsp sugar (taste after 2 minutes) and ~3 tbsp crumbled mawa",
+      "visual_checkpoint": "Sugar melts into a glossy, slightly looser halwa — it tightens again after 4–5 minutes of cooking.",
+      "frame_url": "/sample/frame-6-b.jpg",
+      "frame_urls": [
+        "/sample/frame-6-a.jpg",
+        "/sample/frame-6-b.jpg",
+        "/sample/frame-6-c.jpg"
+      ],
+      "dadi_tip": "Chini daalne ke baad halwa patla hoga, ghabrana nahi, bhoonte jao.",
+      "confidence": "visual_estimate"
+    },
+    {
+      "step_number": 7,
+      "cue_index": null,
+      "title": "Garnish & finish with ghee",
+      "timestamp_sec": 168.0,
+      "timestamp_label": "02:48",
+      "original_quote": "Upar se kaju, badaam, elaichi aur ek chamach ghee. Garam garam parosna.",
+      "vague_cue_detected": "ek chamach ghee",
+      "interpreted_quantity": "~1 tbsp ghee, a small handful (10–12) chopped cashews & almonds, 3–4 crushed cardamom pods",
+      "visual_checkpoint": "Halwa has a deep red-orange colour with a glossy shine; nuts are golden, not browned.",
+      "frame_url": "/sample/frame-7-b.jpg",
+      "frame_urls": [
+        "/sample/frame-7-a.jpg",
+        "/sample/frame-7-b.jpg",
+        "/sample/frame-7-c.jpg"
+      ],
+      "dadi_tip": "Garam garam parosne ka maza hi alag hai.",
+      "confidence": "high"
+    }
+  ],
+  "transcript": [],
+  "trace": {
+    "mode": "demo",
+    "region": "ap-south-1",
+    "s3_bucket": "(demo — no bucket called)",
+    "s3_key": "sample/gajar-halwa.mp4",
+    "transcribe_job": "(demo — transcript bundled with the app)",
+    "transcribe_language": "hi-IN",
+    "transcript_words": 412,
+    "cues_detected": 31,
+    "cues_selected": 7,
+    "keyframe_timestamps": [
+      12.0,
+      38.0,
+      62.0,
+      95.0,
+      122.0,
+      148.0,
+      168.0
+    ],
+    "keyframes_uploaded": 7,
+    "keyframe_prefix": "/sample/frame-*.jpg (bundled)",
+    "bedrock_model_id": "in.anthropic.claude-sonnet-5",
+    "agent_tool_calls": [
+      {
+        "name": "get_cue_context",
+        "detail": "cue 1 @ 00:38 — “thoda sa”"
+      },
+      {
+        "name": "measurement_hint",
+        "detail": "“thoda sa desi ghee” → 1 convention(s)"
+      },
+      {
+        "name": "get_cue_context",
+        "detail": "cue 3 @ 01:35 — “itna”"
+      },
+      {
+        "name": "measurement_hint",
+        "detail": "“itna doodh ki gaajar doob jaaye” → 2 convention(s)"
+      }
+    ],
+    "agent_fallback": false,
+    "store": "local JSON files",
+    "cloudfront": "(not configured — using presigned S3 URLs)",
+    "stage_ms": {
+      "transcribe": 2000,
+      "keyframes": 2000,
+      "agent": 2000
+    },
+    "total_ms": 0,
+    "notes": [
+      "Demo fallback: no AWS credentials detected, so the bundled sample recipe was returned.",
+      "Set S3_BUCKET + AWS credentials in backend/.env to run the live pipeline."
+    ]
+  }
+}
