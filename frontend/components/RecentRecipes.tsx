@@ -62,14 +62,7 @@ export default function RecentRecipes() {
                 <img
                   src={
                     (j as JobSummary & { thumbnail_url?: string | null }).thumbnail_url ||
-                    `https://loremflickr.com/600/400/${encodeURIComponent(
-                      (j.title || "indian food")
-                        .replace(/\([^)]*\)/g, "")
-                        .replace(/\b[\w']+['’]s\b/gi, "")
-                        .replace(/\bby\s+[\w\s]+$/i, "")
-                        .replace(/\s+/g, " ")
-                        .trim() || "indian food"
-                    )},food`
+                    `https://loremflickr.com/600/400/${encodeURIComponent((j.title || "indian food").replace(/\([^)]*\)/g, "").trim())},food`
                   }
                   alt={j.title || "Recipe"}
                   onError={(e) => {
